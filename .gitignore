@@ -1,0 +1,38 @@
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments (if you create one)
+venv/
+.venv/
+
+# Environment variables file (if you use one)
+.env
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# IDE/editor settings
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Temporary or sample files
+*.tmp
+*.bak
+done.txt
+sample_input_ffmpeg.txt
+ffmpeg_command.txt
+API.txt
+
+# Uploaded/generated files (keep local only)
+user_uploads/
+
+# If you want to ignore generated media in static folder (optional)
+# static/*.mp4
+# static/*.mp3

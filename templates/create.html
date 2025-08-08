@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Create Reel - AI Reel Generator{% endblock %}
+
+{% block extra_css %} 
+<link rel="stylesheet" href="{{ url_for('static', filename='css/create.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="upload-section">
+    <div class="container">
+        <div class="upload-container">
+            <h1 class="upload-title">Create Your Reel</h1>
+            <p class="upload-instructions">
+                Upload your images (you can select multiple) and optionally an audio file.
+                If you don't upload audio and have an API key, text-to-speech will be used.
+            </p>
+            
+            <form action="/create" enctype="multipart/form-data" method="post" class="dropzone" id="myDropzone" >
+                <div class="fallback">
+                    <input name="files" type="file" class="file-input" multiple />
+                    <input name="uuid" type="hidden" value="{{myid}}">
+                </div>
+                
+                <div class="text-input-container">
+                    <textarea class="text-input" id="textInput" name="text" placeholder="Enter your text for voice-over (leave empty if using uploaded audio)" rows="4"></textarea>
+                </div>
+
+                <div class="audio-upload">
+                    <label for="audioFile">Optional: Upload an audio file (mp3/wav)</label>
+                    <input type="file" name="audio_file" accept=".mp3,.wav" class="file-input" />
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    Create Reel
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
